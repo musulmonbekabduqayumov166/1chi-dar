@@ -1,0 +1,72 @@
+.universe-3d {
+  width: 100%;
+  height: 450px;
+  background: #020408;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  perspective: 1000px; /* Kameraning 3D chuqurlik masofasi */
+}
+
+/* 3D Sahna (Sayyora va Halqani o'z ichiga oladi) */
+.galaxy-scene {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform: rotateX(65deg) rotateY(-15deg); /* Sahnani 3D burchak ostida ko'rsatish */
+  animation: orbitRotate 20s linear infinite;
+}
+
+/* 3D Sayyora tanasi */
+.planet-3d {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #4facfe 0%, #00f2fe 40%, #1e3c72 80%, #000 100%);
+  box-shadow: 0 0 40px rgba(0, 242, 254, 0.4);
+  position: absolute;
+  transform-style: preserve-3d;
+  
+  /* Sayyora sahna egilganida ham dumaloq ko'rinishi uchun uni teskari buramiz */
+  transform: rotateX(-65deg) rotateY(15deg);
+  animation: planetSpin 8s linear infinite;
+}
+
+/* Haqiqiy 3D Halqa */
+.ring-3d {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  /* Halqaning ichki va tashqi chiziqlari */
+  border: 18px double rgba(0, 242, 254, 0.6);
+  box-shadow: 
+    0 0 20px rgba(0, 242, 254, 0.3), 
+    inset 0 0 20px rgba(0, 242, 254, 0.3);
+  transform: translateZ(0px); /* Halqa to'g'ri markaziy 3D tekislikda yotadi */
+}
+
+/* Sahnaning umumiy aylanishi (Halqa aylanadi) */
+@keyframes orbitRotate {
+  0% {
+    transform: rotateX(70deg) rotateY(-15deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateY(-15deg) rotateZ(360deg);
+  }
+}
+
+/* Sayyoraning o'z o'qida tekstura aylanishi */
+@keyframes planetSpin {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg); /* Ranglar jozibador aylanadi */
+  }
+}
